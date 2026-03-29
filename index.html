@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f2ec;
+  --bg-warm: #faf8f4;
+  --surface: #ffffff;
+  --surface2: #f0ece4;
+  --border: #e2ddd5;
+  --border2: #ccc8bf;
+  --ink: #1a1714;
+  --ink2: #4a4540;
+  --ink3: #8a8278;
+  --ink4: #b8b2aa;
+  --accent: #c84b2f;
+  --accent-bg: #fdf0ed;
+  --accent-hover: #b5432a;
+  --blue: #1a5fa8;
+  --blue-bg: #edf4fc;
+  --green: #1a7a4a;
+  --green-bg: #edf7f2;
+  --amber: #a06010;
+  --amber-bg: #fdf5e6;
+  --purple: #5a3a8a;
+  --purple-bg: #f3eefb;
+  --serif: 'Fraunces', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* === NAV === */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 2rem;
+  height: 56px;
+  backdrop-filter: blur(16px);
+  background: rgba(245, 242, 236, 0.92);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav-logo-icon {
+  width: 28px; height: 28px;
+  background: var(--ink);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-logo-icon svg { width: 16px; height: 16px; }
+
+.nav-logo-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  padding: 6px 0;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+/* === HERO === */
+.hero {
+  padding: 7rem 0 5rem;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(200, 75, 47, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.1s;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.hero-desc {
+  max-width: 540px;
+  font-size: 1.05rem;
+  color: var(--ink2);
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.35s;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.5s;
+}
+
+.btn-primary {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 28px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { background: #2a2420; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(26,23,20,0.15); }
+
+.btn-secondary {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--ink2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { border-color: var(--ink3); color: var(--ink); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.65s;
+}
+
+.stat-item .stat-number {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stat-item .stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* === SECTION COMMON === */
+section { padding: 4rem 0; }
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  color: var(--ink3);
+  font-size: 15px;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+/* === CONTROLS === */
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.search-wrap svg {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 14px; height: 14px;
+  color: var(--ink4);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 14px 9px 34px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--ink4); }
+
+.filter-group { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-btn:hover { border-color: var(--border2); color: var(--ink2); }
+.filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+.sort-select {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--ink2);
+  outline: none;
+  cursor: pointer;
+}
+
+/* === GRID === */
+.grid-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+/* === PROBLEM CARD === */
+.card-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--cat-color, var(--accent));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card-wrap:hover {
+  border-color: var(--border2);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(26, 23, 20, 0.08), 0 2px 8px rgba(26, 23, 20, 0.04);
+}
+
+.card-wrap:hover::before { opacity: 1; }
+.card-wrap.planned { opacity: 0.45; }
+.card-wrap.planned .card-main { pointer-events: none; }
+
+.card-main {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  flex: 1;
+}
+
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-easy { background: #dcfce7; color: #166534; }
+.badge-medium { background: #fef3c7; color: #92400e; }
+.badge-hard { background: #fee2e2; color: #991b1b; }
+.badge-complete { background: #dcfce7; color: #166534; }
+.badge-in-progress { background: #fef3c7; color: #92400e; }
+.badge-planned { background: #f1f5f9; color: #64748b; }
+
+.cat-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--ink3);
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: var(--surface2);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 13.5px;
+  color: var(--ink3);
+  line-height: 1.7;
+  flex: 1;
+  font-weight: 300;
+}
+
+.card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--ink3);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.card-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: 0.04em;
+}
+
+.card-arrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.2s;
+}
+
+.card-wrap:hover .card-arrow { gap: 8px; }
+.card-arrow svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.card-wrap:hover .card-arrow svg { transform: translateX(2px); }
+
+/* === USER PROGRESS === */
+.card-user {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 24px 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+}
+
+.user-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.user-progress-text { flex: 1; letter-spacing: 0.03em; }
+
+.user-progress-bar {
+  height: 3px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.user-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cat-color, var(--accent));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.card-wrap.done .user-progress-fill { background: var(--green); opacity: 0.6; }
+
+.done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--ink3);
+  user-select: none;
+  letter-spacing: 0.04em;
+}
+
+.done-label input {
+  accent-color: var(--accent);
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+}
+
+.card-wrap.done .card-title { opacity: 0.45; text-decoration: line-through; text-decoration-color: var(--border2); }
+
+/* === EMPTY STATE === */
+.empty {
+  grid-column: 1/-1;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.empty-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink2);
+  margin-bottom: 0.5rem;
+}
+
+.empty-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+}
+
+/* === ADD CARD === */
+.add-card {
+  background: transparent;
+  border: 1px dashed var(--border2);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink4);
+  cursor: default;
+  min-height: 200px;
+  transition: border-color 0.2s;
+}
+
+.add-card:hover { border-color: var(--accent); }
+
+.add-icon {
+  width: 36px; height: 36px;
+  border: 1px dashed var(--border2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.add-icon svg { width: 14px; height: 14px; color: var(--ink4); }
+.add-title { font-size: 13px; font-weight: 500; color: var(--ink2); }
+
+.add-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.add-hint code {
+  font-size: 10px;
+  background: var(--surface2);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--accent);
+}
+
+/* === FOOTER === */
+footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+footer .footer-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+
+footer .footer-credit {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: 0.08em;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink3); }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { padding: 5rem 0 3rem; }
+  .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  .grid { grid-template-columns: 1fr; }
+
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .search-wrap { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">
+        <rect x="2" y="2" width="5" height="5" rx="1"/>
+        <rect x="9" y="2" width="5" height="5" rx="1"/>
+        <rect x="2" y="9" width="5" height="5" rx="1"/>
+        <rect x="9" y="9" width="5" height="5" rx="1"/>
+      </svg>
+    </div>
+    <span class="nav-logo-name">SysDesign</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problems">Problems</a></li>
+    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">A blueprint for building at scale</div>
+    <h1>Master System Design<br>from <em>first principles.</em></h1>
+    <p class="hero-desc">
+      Go beyond memorizing patterns. Each problem is a 13-section deep-dive study guide with architecture diagrams, sequence walkthroughs, and revision flashcards &mdash; with audio narration.
+    </p>
+    <div class="hero-actions">
+      <a href="#problems" class="btn-primary">
+        Explore Problems
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#problems" class="btn-secondary">Browse All &rarr;</a>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems">
+  <div class="container">
+    <div class="section-eyebrow animate-on-scroll">Study Guides</div>
+    <h2 class="section-title animate-on-scroll">Backend architecture, <em>dissected.</em></h2>
+    <p class="section-subtitle animate-on-scroll">Each problem is a 13-section deep dive. Click any card to start learning.</p>
+
+    <div class="controls animate-on-scroll">
+      <div class="search-wrap">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+        <input class="search-input" type="text" id="search" placeholder="Search problems, tags..." oninput="render()"/>
+      </div>
+      <div class="filter-group" id="filter-diff">
+        <button class="filter-btn active" data-diff="all" onclick="setDiff(this)">All</button>
+        <button class="filter-btn" data-diff="easy" onclick="setDiff(this)">Easy</button>
+        <button class="filter-btn" data-diff="medium" onclick="setDiff(this)">Medium</button>
+        <button class="filter-btn" data-diff="hard" onclick="setDiff(this)">Hard</button>
+      </div>
+      <div class="filter-group" id="filter-cat">
+        <button class="filter-btn active" data-cat="all" onclick="setCat(this)">All</button>
+      </div>
+      <select class="sort-select" id="sort" onchange="render()">
+        <option value="date-desc">Newest first</option>
+        <option value="date-asc">Oldest first</option>
+        <option value="alpha">A &rarr; Z</option>
+        <option value="diff-asc">Easy &rarr; Hard</option>
+        <option value="diff-desc">Hard &rarr; Easy</option>
+      </select>
+    </div>
+
+    <div class="grid-label" id="grid-label">Loading...</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p class="footer-quote">&ldquo;There are no solutions, only trade-offs.&rdquo;</p>
+    <p class="footer-credit">SysDesign &mdash; built for engineers who think in systems.</p>
+  </div>
+</footer>
+
+<script src="shared/progress.js"></script>
+<script src="data/problems.js"></script>
+<script>
+let activeDiff = 'all';
+let activeCat  = 'all';
+
+const DIFF_ORDER = { easy: 0, medium: 1, hard: 2 };
+
+const CAT_COLORS = {
+  feed:      '#c84b2f',
+  storage:   '#1a5fa8',
+  search:    '#5a3a8a',
+  messaging: '#1a7a4a',
+  infra:     '#a06010',
+  ml:        '#c84b2f',
+  media:     '#1a5fa8',
+  ecommerce: '#1a7a4a',
+  social:    '#5a3a8a',
+  other:     '#8a8278',
+};
+
+/* ── Problem Cards ── */
+function getProgressTotals(p) {
+  var pr = SysDesignProgress.get(p.id);
+  var total = pr.sectionCount > 0 ? pr.sectionCount : p.chapters > 0 ? p.chapters : 0;
+  return { pr: pr, total: total };
+}
+
+function userProgressLine(p) {
+  var r = getProgressTotals(p);
+  if (p.status === 'planned') return '';
+  if (r.total <= 0) return r.pr.done ? 'Marked done' : '\u2014';
+  if (r.pr.lastIndex >= 0) {
+    var n = Math.min(r.pr.lastIndex + 1, r.total);
+    return 'Section ' + n + '/' + r.total;
+  }
+  return 'Not started';
+}
+
+function userProgressPctFromTotals(pr, total) {
+  if (total <= 0) return null;
+  if (pr.done) return 100;
+  if (pr.lastIndex < 0) return 0;
+  var n = Math.min(pr.lastIndex + 1, total);
+  return Math.round((n / total) * 100);
+}
+
+function userProgressPct(p) {
+  var r = getProgressTotals(p);
+  return userProgressPctFromTotals(r.pr, r.total);
+}
+
+function toggleUserDone(problemId, checked) {
+  SysDesignProgress.setDone(problemId, checked);
+  buildStats();
+  var wrap = document.querySelector('.card-wrap[data-problem-id="' + problemId + '"]');
+  if (!wrap) return;
+  wrap.classList.toggle('done', !!checked);
+  var p = PROBLEMS.find(function (x) { return x.id === problemId; });
+  var span = wrap.querySelector('.user-progress-text');
+  if (p && span) span.textContent = userProgressLine(p);
+  var fill = wrap.querySelector('.user-progress-fill');
+  if (p && fill) {
+    var pct = userProgressPct(p);
+    fill.style.width = (pct == null ? 0 : pct) + '%';
+  }
+}
+
+function buildCatFilters() {
+  var used = [];
+  PROBLEMS.forEach(function(p) {
+    if (used.indexOf(p.category) === -1) used.push(p.category);
+  });
+  var wrap = document.getElementById('filter-cat');
+  used.forEach(function(cat) {
+    if (!CATEGORIES[cat]) return;
+    var btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.cat = cat;
+    btn.textContent = CATEGORIES[cat].label;
+    btn.onclick = function() { setCat(btn); };
+    wrap.appendChild(btn);
+  });
+}
+
+function buildStats() {
+  var total    = PROBLEMS.length;
+  var complete = PROBLEMS.filter(function(p) { return p.status === 'complete'; }).length;
+  var yoursDone = SysDesignProgress.countDone(PROBLEMS);
+  var chapters = PROBLEMS.reduce(function(s, p) { return s + (p.chapters || 0); }, 0);
+  document.getElementById('hero-stats').innerHTML =
+    '<div class="stat-item"><div class="stat-number">' + total + '</div><div class="stat-label">Problems</div></div>' +
+    '<div class="stat-item"><div class="stat-number">' + complete + '</div><div class="stat-label">Guides Ready</div></div>' +
+    '<div class="stat-item"><div class="stat-number">' + yoursDone + '</div><div class="stat-label">You Finished</div></div>' +
+    '<div class="stat-item"><div class="stat-number">' + chapters + '</div><div class="stat-label">Chapters</div></div>';
+}
+
+function setDiff(btn) {
+  document.querySelectorAll('[data-diff]').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  activeDiff = btn.dataset.diff;
+  render();
+}
+
+function setCat(btn) {
+  document.querySelectorAll('[data-cat]').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  render();
+}
+
+function render() {
+  var q     = document.getElementById('search').value.toLowerCase().trim();
+  var sort  = document.getElementById('sort').value;
+  var grid  = document.getElementById('grid');
+  var label = document.getElementById('grid-label');
+
+  var list = PROBLEMS.filter(function(p) {
+    if (activeDiff !== 'all' && p.difficulty !== activeDiff) return false;
+    if (activeCat  !== 'all' && p.category   !== activeCat)  return false;
+    if (q) {
+      var hay = [p.title, p.description].concat(p.tags).join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+
+  list = list.slice().sort(function(a, b) {
+    if (sort === 'date-desc') return b.addedDate.localeCompare(a.addedDate);
+    if (sort === 'date-asc')  return a.addedDate.localeCompare(b.addedDate);
+    if (sort === 'alpha')     return a.title.localeCompare(b.title);
+    if (sort === 'diff-asc')  return DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty];
+    if (sort === 'diff-desc') return DIFF_ORDER[b.difficulty] - DIFF_ORDER[a.difficulty];
+    return 0;
+  });
+
+  label.textContent = list.length + ' problem' + (list.length !== 1 ? 's' : '');
+
+  if (list.length === 0) {
+    grid.innerHTML =
+      '<div class="empty">' +
+        '<div class="empty-title">No problems match your filters</div>' +
+        '<div class="empty-sub">Try adjusting your search or filter criteria</div>' +
+      '</div>';
+    return;
+  }
+
+  var cards = list.map(function(p) { return cardHTML(p); }).join('');
+  var addCard =
+    '<div class="add-card">' +
+      '<div class="add-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg></div>' +
+      '<div class="add-title">Add a problem</div>' +
+      '<div class="add-hint">Edit <code>data/problems.js</code><br>and drop the HTML in <code>problems/</code></div>' +
+    '</div>';
+  grid.innerHTML = cards + addCard;
+}
+
+function cardHTML(p) {
+  var cat  = CATEGORIES[p.category] || CATEGORIES.other;
+  var catColor = CAT_COLORS[p.category] || CAT_COLORS.other;
+  var href = p.status === 'planned' ? '#' : p.file;
+  var chLabel = p.chapters > 0 ? p.chapters + ' chapters' : 'planned';
+  var r = getProgressTotals(p);
+  var done = !!r.pr.done;
+  var pct = userProgressPctFromTotals(r.pr, r.total);
+  var barBlock = r.total > 0
+    ? '<div class="user-progress-bar"><div class="user-progress-fill" style="width:' + (pct == null ? 0 : pct) + '%"></div></div>'
+    : '';
+
+  var userRow = p.status === 'planned' ? '' :
+    '<div class="card-user">' +
+      '<div class="user-progress-row">' +
+        '<span class="user-progress-text">' + userProgressLine(p) + '</span>' +
+        '<label class="done-label"><input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleUserDone(\'' + p.id + '\', this.checked)" /> Done</label>' +
+      '</div>' +
+      barBlock +
+    '</div>';
+
+  return (
+    '<div class="card-wrap' + (p.status === 'planned' ? ' planned' : '') + (done ? ' done' : '') + '" data-problem-id="' + p.id + '" style="--cat-color:' + catColor + '">' +
+      '<a class="card-main" href="' + href + '">' +
+        '<div class="card-top">' +
+          '<div class="card-badges">' +
+            '<span class="badge badge-' + p.difficulty + '">' + p.difficulty + '</span>' +
+            '<span class="badge badge-' + p.status + '">' + p.status + '</span>' +
+          '</div>' +
+          '<span class="cat-label">' + cat.label + '</span>' +
+        '</div>' +
+        '<div class="card-title">' + p.title + '</div>' +
+        '<div class="card-desc">' + p.description + '</div>' +
+        '<div class="card-tags">' + p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' +
+        '<div class="card-footer">' +
+          '<span class="card-meta">' + chLabel + ' &middot; ' + p.addedDate + '</span>' +
+          '<div class="card-arrow">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' +
+        '</div>' +
+      '</a>' +
+      userRow +
+    '</div>'
+  );
+}
+
+/* ── Init ── */
+buildCatFilters();
+buildStats();
+render();
+
+
+/* Scroll animations */
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.animate-on-scroll').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
