@@ -96,6 +96,11 @@ Every entity: name badge + one-sentence story + schema box.
 Schema: field | type | PK/FK/INDEX | inline comment on the design decision.
 After all entities: 2×2 database assignment grid (which DB, which entities, why).
 
+**Schema rendering:** The `.schema` class uses `white-space: pre` (set in `shared/style.css`).
+Content inside `<div class="schema">` must be formatted as pre-formatted text with spaces for
+column alignment. Use `<span class="b">` for field names and `<span class="dim">` for comments.
+Do NOT wrap lines or use `<table>` inside `.schema` — the monospace alignment IS the table.
+
 **4 · API Design**
 Endpoints grouped by domain. Each: METHOD + path + one-line design rationale.
 Deep dive on the most important API decision (cursor pagination / idempotency / locking).
@@ -168,6 +173,25 @@ Always cover: the hardest concurrency problem, cache invalidation, failure recov
 "why not just MySQL", and the domain-specific scaling bottleneck.
 End with tradeoffs table: Decision | Chosen | Why not alternative.
 
+**After the tradeoffs table: 8 Advanced Deep Dives.** These are additional interview-level
+questions that probe failure modes, scaling cliffs, and tradeoffs unique to the problem.
+Heading: `<h3>Advanced Deep Dives</h3>` with intro paragraph. Same accordion structure.
+
+**Dive HTML pattern (mandatory):** All dive blocks (standard and advanced) MUST use:
+```html
+<div class="dives">
+  <div class="dive">
+    <div class="dive-head" onclick="accToggle(this)">
+      <div class="dive-hl"><span class="dive-tag t-p">TAG</span><span class="dive-title">Title</span></div>
+      <span class="dive-arr">▸</span>
+    </div>
+    <div class="dive-body">...</div>
+  </div>
+</div>
+```
+Tag classes: `t-p` CONCURRENCY, `t-s` SCALING, `t-t` TRADEOFF, `t-d` DATABASE, `t-r` FAILURE.
+Do NOT use `<span class="dive-icon">` — that class does not exist in `shared/style.css`.
+
 **7 · Caching Strategy**
 Every cache key: key pattern | data structure | TTL | writer | on-miss behavior.
 Invalidation strategy for mutations. Write-through vs cache-aside decision explained.
@@ -194,6 +218,27 @@ One-sentence system summary. Architecture SVG reused inline.
 9 flip flashcards on the most common interview questions for this problem.
 4 reference grids: databases · cache keys · scale numbers · async topics.
 Write path as numbered timeline. Read path as numbered timeline.
+
+**Flashcard HTML pattern (mandatory):** All revision flashcards MUST use the 3D flip pattern
+from `shared/style.css`. Each card needs `.fc-q`, `.q`, `.hint` on the front and `.fc-q`, `.a`
+on the back:
+```html
+<div class="flashcard" onclick="flipCard(this)">
+  <div class="flashcard-inner">
+    <div class="flashcard-front">
+      <div class="fc-q">Q1</div>
+      <div class="q">Question text</div>
+      <div class="hint">Hint: think about X</div>
+    </div>
+    <div class="flashcard-back">
+      <div class="fc-q">A1</div>
+      <div class="a"><strong>Key answer</strong> — detailed explanation with numbers.</div>
+    </div>
+  </div>
+</div>
+```
+Do NOT put plain text directly in `.flashcard-front` / `.flashcard-back` — the styled sub-elements
+(`.fc-q`, `.q`, `.hint`, `.a`) are required for the CSS to render correctly.
 
 **13 · Quick Revision (Cheat Sheet)**
 Dense on-screen summary matching Sections 1–12 visually: audio player, optional PDF button, two-column **functional \| non-functional**, compact **key numbers** box, **`table.tt`** for entity→database (avoid `rev-list` double arrows), Section 5–style architecture SVG with **prefixed marker IDs**, interview Q&A as **`dive`** accordions. Separate **`#print-cheat-sheet`** for browser print/PDF (see full spec below).
@@ -230,17 +275,17 @@ Optional: short **`callout cb-blue`** after the cheat-sheet architecture SVG exp
 
 The **hidden** print region remains **information-dense** and **landscape**. Implementation details may vary (multi-column HTML, page 2 for Q&A, `afterprint` cleanup, `requestAnimationFrame` before `window.print()`, timestamp in footer via `#cs-print-date`). The contract for generators:
 
-**The PDF must fit on a single A4/Letter page** in landscape orientation (or a documented two-page variant if Q&A cannot fit — then state it clearly in the problem file). Use tight fonts (8–10pt body, 11pt headings) where applicable.
+**The PDF uses a two-page landscape layout.** Page 1: requirements, architecture SVG, entities, key numbers, Kafka topics, API summary. Page 2: 12 full interview Q&A pairs in 3-column layout. Use tight fonts (8–10pt body, 11pt headings) where applicable. Page 2 uses `page-break-before: always` via the `.cs-print-page2` class.
 
 **Content — typical panels:**
 
 | Panel | Content |
 |-------|---------|
 | **① Functional & Non-Functional** | Functional requirements as a compact numbered list (title only, no explanations). Non-functional requirements as a mini table: Requirement → Number → Key Decision. |
-| **② Architecture Diagram** | A simplified, print-friendly version of the Section 5 SVG: grayscale safe, no gradients, thicker strokes, labels in black. Must be legible at print size (~40% of page width). |
+| **② Architecture Diagram** | An actual inline SVG (not text description) of the Section 5 architecture. Use `p-ah-*` prefixed marker IDs (e.g. `p-ah-blue`) to avoid DOM collisions with the main Section 5 SVG. Set `width="280" height="208"` on the SVG element so it fits ~40% of the print page. Include service subtitle text for context. |
 | **③ Core Entities + DB Assignments** | Entity names with their primary DB assignment (e.g., "Event → PostgreSQL, SeatMap → Redis"). One line per entity. |
 | **④ Key Numbers** | Combined capacity & scale numbers: QPS, storage/day, cache size, Kafka throughput, p99 latency targets. Presented as a single-column key-value list. |
-| **⑤ Interview Reminders** | 8–10 one-liner memory joggers: the kind of things you'd scribble on a notecard before walking into the interview. Format: bold keyword → short sentence. Examples: "Seat Locking → Redis SETNX with 7-min TTL, fallback to DB pessimistic lock." "Feed Fanout → Write-time for <10K followers, read-time for celebrities." |
+| **⑤ Interview Q&A (Page 2)** | **12 full Q&A pairs on a separate page** (use `page-break-before: always`). Each Q&A has: category label (`.cs-print-qq`), question (`.cs-print-qn`), and detailed answer (`.cs-print-qa-a`) with exact numbers and technical specifics. Use 3-column layout (`.cs-print-q-cols` with `column-count: 3`). Do NOT use bullet-point memory joggers — every question must have a complete, interview-ready answer. |
 
 **Design rules for the PDF:**
 - Monochrome-safe: no color required to understand any element
@@ -313,7 +358,10 @@ All 13 sections (including the on-screen cheat sheet content and the printable r
 - Section 5b steps must be interactive — not static text
 - Section 5b audio uses per-step segments — not one monologue
 - Section 13: visible `sec-cheatsheet` must match other chapters (no orphan “theme”); PDF/print region is separate
-- Section 13 PDF must fit on ONE page — landscape, information-dense, monochrome-safe (unless the problem explicitly documents a second print page)
+- Section 13 PDF: two-page landscape layout — page 1 has architecture SVG (with `p-ah-*` marker IDs), page 2 has 12 full Q&A pairs (not bullet-point reminders)
+- Deep dives MUST use `.dives` wrapper + `.dive-hl` + `.dive-tag` + `.dive-title` + `.dive-arr` pattern — NOT `<span class=”dive-icon”>`
+- Deep dives MUST include 8 Advanced Deep Dives after the tradeoffs table
+- Flashcards MUST use `.fc-q`, `.q`, `.hint` (front) and `.fc-q`, `.a` (back) — NOT plain text in `.flashcard-front`/`.flashcard-back`
 
 ---
 
@@ -578,16 +626,18 @@ AudioPlayer.init(IDS);
 - [ ] All 13 sections present with correct IDs (`sec-functional` … `sec-revision`, `sec-cheatsheet`)
 - [ ] Sidebar includes Section 13 (`go('cheatsheet')`) and `IDS` includes `'cheatsheet'`
 - [ ] Section 13 on-screen: functional/NFR layout, compact key numbers, `table.tt` for entities (not `rev-list` + arrows), arch SVG with **distinct marker ids** if Section 5 SVG also on page
-- [ ] Printable PDF cheat sheet (`#print-cheat-sheet`) present with all 5 panels (or documented multi-page variant)
+- [ ] Printable PDF cheat sheet (`#print-cheat-sheet`) present: page 1 with architecture SVG (`p-ah-*` markers), page 2 with 12 full Q&A
 - [ ] Audio SCRIPTS object has entries for all 13 sections including `cheatsheet` (400-700 words each, up to 900 for complex)
 - [ ] Architecture SVG is readable and color-coded (860px wide, layered top-to-bottom)
 - [ ] Sequence walkthrough SVG has interactive step pills
-- [ ] Deep dives (min 6) tell stories: scene → break → why → fix → cost
-- [ ] Flashcards (9) cover the most likely interview questions
+- [ ] Deep dives (min 6) use `.dives` wrapper + `.dive-hl`/`.dive-tag`/`.dive-title`/`.dive-arr` pattern
+- [ ] 8 Advanced Deep Dives present after tradeoffs table with tagged categories
+- [ ] Flashcards (9) use `.fc-q`/`.q`/`.hint` (front) and `.fc-q`/`.a` (back) structure
+- [ ] Schema blocks use pre-formatted text with `<span class="b">` and `<span class="dim">`
 - [ ] Capacity numbers are internally consistent
 - [ ] `data/problems.js` entry added with correct fields
 - [ ] Page loads with no console errors
 - [ ] Mobile sidebar works (test at 375px width)
 - [ ] Progress tracking works (switching sections saves state)
-- [ ] PDF cheat sheet fits on one landscape page, monochrome-safe
+- [ ] PDF cheat sheet is two-page landscape, monochrome-safe
 - [ ] No product UI, no booking forms, no user-facing interfaces

@@ -249,6 +249,7 @@ code, pre, .mono { font-family: var(--mono); }
   line-height: 1.75;
   color: #c0bcb4;
   overflow-x: auto;
+  white-space: pre;
 }
 
 /* ─── FLASH CARDS (simple) ── */

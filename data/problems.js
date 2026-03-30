@@ -42,4 +42,16 @@ const PROBLEMS = [
     status: "complete",
     addedDate: "2026-03-25",
   },
+  {
+    id: "ride-sharing",
+    title: "Ride Sharing (Uber)",
+    file: "problems/ride-sharing.html",
+    difficulty: "hard",
+    category: "other",
+    tags: ["Geo-spatial", "Real-time", "Matching", "Surge Pricing", "State Machine"],
+    description: "Design Uber — match riders to nearby drivers in seconds, track locations in real-time, compute surge pricing, and process millions of payments daily.",
+    chapters: 13,
+    status: "complete",
+    addedDate: "2026-03-30",
+  },
 ];
