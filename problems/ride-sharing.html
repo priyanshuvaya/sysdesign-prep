@@ -208,16 +208,6 @@ main { min-height:100vh; }
   <div class="sec-title">Functional <em>Requirements</em></div>
   <div class="sec-lead">What the system must do — the seven capabilities that transform a phone with GPS into a global transportation platform.</div>
 
-  <div id="player-functional" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('functional')"><svg id="pi-functional" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Functional requirements</div><div class="player-status" id="ps-functional">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-functional" onclick="cycleSpeed('functional')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('functional')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'functional')"><div class="prog-fill" id="pf-functional"></div></div><div class="time-lbl" id="tl-functional">0:00</div></div>
-  </div>
-
   <div class="story">
     <p>Before drawing a single architecture box, we need to understand what this system actually does. A ride-sharing platform is not a taxi company — it doesn't own vehicles. It's not a map application — it doesn't render routes. It's a <strong>real-time marketplace that matches supply (drivers) with demand (riders) using location data, prices every transaction dynamically, and orchestrates a complex physical-world workflow from request to payment</strong>. Here are the seven capabilities that make that happen.</p>
   </div>
@@ -287,16 +277,6 @@ main { min-height:100vh; }
   <div class="sec-title">Non-Functional <em>Requirements</em></div>
   <div class="sec-lead">The numbers that shape every architectural decision — from Redis GEO to multi-region failover.</div>
 
-  <div id="player-nonfunctional" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('nonfunctional')"><svg id="pi-nonfunctional" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Non-functional requirements</div><div class="player-status" id="ps-nonfunctional">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-nonfunctional" onclick="cycleSpeed('nonfunctional')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('nonfunctional')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'nonfunctional')"><div class="prog-fill" id="pf-nonfunctional"></div></div><div class="time-lbl" id="tl-nonfunctional">0:00</div></div>
-  </div>
-
   <div class="stats">
     <div class="stat"><span class="stat-n">&lt; 10s</span><div class="stat-l">Match latency (p99)</div></div>
     <div class="stat"><span class="stat-n">20M</span><div class="stat-l">Rides per day</div></div>
@@ -338,16 +318,6 @@ main { min-height:100vh; }
   <div class="sec-ey">Section 03</div>
   <div class="sec-title">Core <em>Entities</em></div>
   <div class="sec-lead">The eight nouns that the entire system is built around — from the rider who taps "Request" to the rating that closes the feedback loop.</div>
-
-  <div id="player-entities" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('entities')"><svg id="pi-entities" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Core entities</div><div class="player-status" id="ps-entities">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-entities" onclick="cycleSpeed('entities')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('entities')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'entities')"><div class="prog-fill" id="pf-entities"></div></div><div class="time-lbl" id="tl-entities">0:00</div></div>
-  </div>
 
   <!-- Rider -->
   <div class="ent-block">
@@ -525,16 +495,6 @@ main { min-height:100vh; }
   <div class="sec-title">API <em>Design</em></div>
   <div class="sec-lead">Every endpoint the outside world can call — grouped by domain, with the idempotent payment deep dive that interviewers love to probe.</div>
 
-  <div id="player-api" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('api')"><svg id="pi-api" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">API design</div><div class="player-status" id="ps-api">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-api" onclick="cycleSpeed('api')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('api')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'api')"><div class="prog-fill" id="pf-api"></div></div><div class="time-lbl" id="tl-api">0:00</div></div>
-  </div>
-
   <h3 style="font-family:var(--serif);font-size:18px;margin:0 0 12px;">Ride</h3>
   <div style="margin-bottom:24px;">
     <div class="api-row"><span class="mt post">POST</span><div><div class="ap">/api/v1/rides</div><div class="aw">Create a ride request — validates locations, fetches surge multiplier, estimates fare, initiates matching. Returns trip_id immediately.</div></div></div>
@@ -619,16 +579,6 @@ Redis.<span class="b">SET</span>(<span class="y">"idem:"</span> + key, result, <
   <div class="sec-ey">Section 05</div>
   <div class="sec-title">Architecture <em>Diagram</em></div>
   <div class="sec-lead">A bird's-eye view of every moving piece — from the rider's phone to the payment provider — and how they connect.</div>
-
-  <div id="player-arch" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('arch')"><svg id="pi-arch" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Architecture overview</div><div class="player-status" id="ps-arch">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-arch" onclick="cycleSpeed('arch')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('arch')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'arch')"><div class="prog-fill" id="pf-arch"></div></div><div class="time-lbl" id="tl-arch">0:00</div></div>
-  </div>
 
   <div style="overflow-x:auto;">
   <svg viewBox="0 0 860 640" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;font-family:'DM Sans',sans-serif;">
@@ -999,16 +949,6 @@ Redis.<span class="b">SET</span>(<span class="y">"idem:"</span> + key, result, <
   <div class="sec-ey">Section 06</div>
   <div class="sec-title">Deep <em>Dives</em></div>
   <div class="sec-lead">The eight hardest backend problems — from geo-spatial matching to payment sagas — each told as a detective story.</div>
-
-  <div id="player-deepdives" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('deepdives')"><svg id="pi-deepdives" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Deep dives</div><div class="player-status" id="ps-deepdives">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-deepdives" onclick="cycleSpeed('deepdives')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('deepdives')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'deepdives')"><div class="prog-fill" id="pf-deepdives"></div></div><div class="time-lbl" id="tl-deepdives">0:00</div></div>
-  </div>
 
   <!-- Deep Dives -->
   <div class="dives">
@@ -1476,16 +1416,6 @@ message LocationUpdate {
   <div class="sec-title">Caching <em>Strategy</em></div>
   <div class="sec-lead">Every cache key in the system — from driver locations to surge zones — and why each one exists.</div>
 
-  <div id="player-caching" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('caching')"><svg id="pi-caching" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Caching strategy</div><div class="player-status" id="ps-caching">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-caching" onclick="cycleSpeed('caching')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('caching')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'caching')"><div class="prog-fill" id="pf-caching"></div></div><div class="time-lbl" id="tl-caching">0:00</div></div>
-  </div>
-
   <div class="story"><p>In a ride-sharing system, caching isn't just about speed — it's about <strong>freshness</strong>. A cached driver location that's 30 seconds stale means dispatching to a driver who might be 500 meters from where you think they are. Every cache key below has a TTL tuned to the acceptable staleness for that data type.</p></div>
 
   <h3 style="font-family:var(--serif);font-size:20px;margin:24px 0 14px;">Cache Key Inventory</h3>
@@ -1560,16 +1490,6 @@ message LocationUpdate {
   <div class="sec-ey">Section 08</div>
   <div class="sec-title">Async <em>Pipeline</em></div>
   <div class="sec-lead">The Kafka topics that decouple every handoff — from ride requests to payment processing.</div>
-
-  <div id="player-async" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('async')"><svg id="pi-async" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Async pipeline</div><div class="player-status" id="ps-async">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-async" onclick="cycleSpeed('async')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('async')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'async')"><div class="prog-fill" id="pf-async"></div></div><div class="time-lbl" id="tl-async">0:00</div></div>
-  </div>
 
   <div class="story"><p>Kafka is the central nervous system of the ride-sharing platform. Every state change that doesn't need a synchronous response flows through one of five topics. The partition key choice for each topic is the most important design decision — it determines ordering guarantees, consumer parallelism, and hot-partition risk.</p></div>
 
@@ -1659,16 +1579,6 @@ message LocationUpdate {
   <div class="sec-title">Capacity <em>Estimation</em></div>
   <div class="sec-lead">The math that proves our design actually works — every number shown explicitly.</div>
 
-  <div id="player-capacity" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('capacity')"><svg id="pi-capacity" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Capacity estimation</div><div class="player-status" id="ps-capacity">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-capacity" onclick="cycleSpeed('capacity')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('capacity')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'capacity')"><div class="prog-fill" id="pf-capacity"></div></div><div class="time-lbl" id="tl-capacity">0:00</div></div>
-  </div>
-
   <div class="story"><p>Every number below is derived from first principles. If the interviewer challenges a number, you should be able to trace it back to the input assumption.</p></div>
 
   <h3 style="font-family:var(--serif);font-size:20px;margin:24px 0 14px;">Input Assumptions</h3>
@@ -1744,16 +1654,6 @@ message LocationUpdate {
   <div class="sec-title">Security &amp; <em>Auth</em></div>
   <div class="sec-lead">Auth patterns, rate limits, PCI compliance, and the geo-fencing that keeps the platform safe.</div>
 
-  <div id="player-security" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('security')"><svg id="pi-security" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Security &amp; auth</div><div class="player-status" id="ps-security">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-security" onclick="cycleSpeed('security')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('security')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'security')"><div class="prog-fill" id="pf-security"></div></div><div class="time-lbl" id="tl-security">0:00</div></div>
-  </div>
-
   <h3 style="font-family:var(--serif);font-size:20px;margin:24px 0 14px;">Authentication</h3>
   <div class="story">
     <p><strong>Rider/Driver apps — OAuth 2.0 + JWT.</strong> Users authenticate via phone number + SMS OTP (or social login). The auth service issues a JWT with a 15-minute access token and a 30-day refresh token. The JWT contains: user_id, role (rider/driver/admin), city_id, and permissions. The API Gateway validates the JWT signature on every request — no database lookup required. Refresh tokens are stored in Redis with a per-device rotation: when a refresh token is used, it's invalidated and a new pair is issued. This limits the blast radius of a stolen token to one device.</p>
@@ -1803,16 +1703,6 @@ message LocationUpdate {
   <div class="sec-ey">Section 11</div>
   <div class="sec-title">Monitoring <em>&amp; SLOs</em></div>
   <div class="sec-lead">The SLOs, alerts, and distributed tracing that keep a safety-critical platform running.</div>
-
-  <div id="player-monitoring" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('monitoring')"><svg id="pi-monitoring" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Monitoring</div><div class="player-status" id="ps-monitoring">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-monitoring" onclick="cycleSpeed('monitoring')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('monitoring')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'monitoring')"><div class="prog-fill" id="pf-monitoring"></div></div><div class="time-lbl" id="tl-monitoring">0:00</div></div>
-  </div>
 
   <h3 style="font-family:var(--serif);font-size:20px;margin:24px 0 14px;">Service Level Objectives</h3>
   <table class="tt">
@@ -1878,16 +1768,6 @@ message LocationUpdate {
   <div class="sec-ey">Section 12</div>
   <div class="sec-title">Revision <em>Notes</em></div>
   <div class="sec-lead">Flashcards, reference grids, and the complete picture — everything you need to review before the interview.</div>
-
-  <div id="player-revision" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('revision')"><svg id="pi-revision" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Revision notes</div><div class="player-status" id="ps-revision">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-revision" onclick="cycleSpeed('revision')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('revision')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'revision')"><div class="prog-fill" id="pf-revision"></div></div><div class="time-lbl" id="tl-revision">0:00</div></div>
-  </div>
 
   <div class="story"><p><strong>Uber is a real-time geo-matching platform</strong> that connects riders to nearby drivers in under 10 seconds, tracks 5 million concurrent drivers via GPS at 1.25M updates/second, computes per-cell surge pricing every 30 seconds, and processes 20 million payments daily through an idempotent saga pattern.</p></div>
 
@@ -2039,16 +1919,6 @@ message LocationUpdate {
   <div class="sec-ey">Section 13</div>
   <div class="sec-title">Quick Revision <em>Cheat Sheet</em></div>
   <div class="sec-lead">The compressed version for interview day — requirements, key numbers, architecture, and the answers that matter most.</div>
-
-  <div id="player-cheatsheet" class="player">
-    <div class="player-row1">
-      <button class="play-btn" onclick="togglePlay('cheatsheet')"><svg id="pi-cheatsheet" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-      <div class="player-meta"><div class="player-title">Quick revision</div><div class="player-status" id="ps-cheatsheet">Press play to listen</div></div>
-      <button class="spd-btn" id="sb-cheatsheet" onclick="cycleSpeed('cheatsheet')">1&times;</button>
-      <button class="stop-btn" onclick="stopAudio('cheatsheet')">Stop</button>
-    </div>
-    <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'cheatsheet')"><div class="prog-fill" id="pf-cheatsheet"></div></div><div class="time-lbl" id="tl-cheatsheet">0:00</div></div>
-  </div>
 
   <!-- Functional + Non-functional side by side -->
   <div class="cs-sheet-top">
@@ -2406,7 +2276,7 @@ message LocationUpdate {
 
 <!-- ═══ SHARED SCRIPTS ═══ -->
 <script src="../shared/progress.js"></script>
-<script src="../shared/player.js"></script>
+<!-- <script src="../shared/player.js"></script> — uncomment if audio is requested -->
 <script src="../shared/guide-mobile.js"></script>
 <script>
 // ─── Section IDs ───
@@ -2449,15 +2319,6 @@ function goWalkStep(n) {
     a.classList.toggle('active', s === n);
     a.classList.toggle('dim', s !== n);
   });
-  if (SCRIPTS.walkthrough && SCRIPTS.walkthrough.steps && SCRIPTS.walkthrough.steps[n]) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(SCRIPTS.walkthrough.steps[n]);
-    u.rate = 1;
-    const vs = speechSynthesis.getVoices();
-    const v = vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en'));
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
-  }
 }
 
 function walkPrev() { if (walkCurrent > 1) goWalkStep(walkCurrent - 1); }
@@ -2499,54 +2360,6 @@ function downloadCheatSheet() {
 
 // ─── Flashcard flip ───
 function flipCard(el) { el.classList.toggle('flipped'); }
-
-// ─── Audio Scripts ───
-const SCRIPTS = {
-  functional: "Let us start with the most fundamental question in any system design interview. What does the system actually need to do? For a ride-sharing platform like Uber, there are seven core capabilities. First, ride request. A rider opens the app, sees a map, enters a destination, and taps request. Behind that tap is a cascade of complexity. The system needs to accept pickup and dropoff coordinates, determine the ride type, and return a fare estimate that accounts for real-time surge pricing. Second, driver matching. This is the heart of the system. Given a rider's pickup location, find the nearest available drivers within a configurable radius, rank them by estimated time of arrival not straight-line distance, and dispatch an offer to the best candidate. The matching must complete in under ten seconds. Third, live location tracking. Five million concurrent drivers stream GPS coordinates every four seconds. That is one point two five million writes per second. Every update must be queryable in real time for matching and visible to riders tracking their driver on a map. Fourth, surge pricing. When demand outstrips supply in a geographic area, prices increase to incentivize more drivers to enter the zone. This must be granular enough to capture local dynamics but smooth enough to avoid price cliffs at zone boundaries. Fifth, trip lifecycle management. Every trip passes through eight states from requested through matched, driver en route, arrived, in progress, completed, payment processing, and done. Each transition must be atomic and protected against concurrent modifications. Sixth, payment processing. Hold funds when the trip is created, capture the actual fare on completion, handle tips added up to seventy-two hours later, and settle with drivers in weekly payouts. All without ever double-charging a rider. Seventh, ratings. After every trip, both the rider and driver rate each other. These ratings feed into driver quality scores and rider trust scores that influence future matching. What is out of scope? We are not designing the map rendering, the routing and navigation engine, the driver onboarding and background check pipeline, or the customer support ticketing system. These are important but separate systems.",
-
-  nonfunctional: "Now let us talk about the constraints that shape our architecture. These are not nice to haves. Each one forces a specific design decision. First, latency. The ride matching process from the rider tapping request to seeing a driver's name must complete in under ten seconds at the fiftieth percentile. The synchronous API response with trip ID, fare estimate, and ETA must return in under five hundred milliseconds. This means the fast path cannot involve any database scan or remote ML inference. Second, scale. Twenty million trips per day. Five million concurrent drivers. One hundred million registered riders. At peak hours, roughly seven hundred ride requests per second. The GPS ingest pipeline alone handles one point two five million writes per second. This is not a system you can run on a single database. Third, availability. Ninety-nine point nine nine percent. That is fifty-two minutes of downtime per year. For a transportation platform that people depend on to get to the airport or the hospital, even fifty-two minutes is painful. This requires multi-region active-active deployment with automatic failover. Fourth, durability. Zero lost trips. Zero lost payments. If a rider completes a trip and the system crashes, the trip and payment must survive. This demands synchronous replication for trip and payment data. Fifth, consistency. Here we make a deliberate split. Trip state transitions and payments require strong consistency. We use PostgreSQL with ACID transactions. Driver locations and surge prices are eventually consistent. A driver's position can be up to four seconds stale and that is acceptable because we mitigate it with the fifteen-second dispatch offer TTL. Sixth, scalability. The system must scale horizontally. Adding more cities should not require rearchitecting the core. This means stateless services, geo-sharded data stores, and partition keys that distribute load evenly. The core architectural insight is this separation. The synchronous path handles trip creation and pricing in under five hundred milliseconds using cached data. The asynchronous path handles driver dispatch, notifications, and analytics via Kafka. This split is the architectural spine of the entire system.",
-
-  entities: "Think of the entities in a ride-sharing system like the characters in a story. Each one has a role, relationships, and a specific database that suits its access pattern. Let us walk through all eight. The Rider entity stores everything about the person requesting rides. A UUID primary key, name, phone number with a unique index for SMS login, email, a default payment method token from Stripe, a rating that starts at five point zero, and timestamps. This lives in PostgreSQL because we need ACID guarantees when updating payment methods and strong consistency for account data. The Driver entity is similar but adds fields specific to driving. A current status field that can be available, on trip, or offline. A current location stored as a PostGIS POINT for administrative queries but the real-time matching uses Redis GEO instead. A city ID that determines which geo-shard they belong to. And a vehicle ID foreign key. The Vehicle entity tracks license plate, make, model, year, color, capacity, and the vehicle type which maps to UberX, XL, or Black. This is also in PostgreSQL. The Trip entity is the most complex. It has a UUID trip ID, foreign keys to both rider and driver, pickup and dropoff coordinates, a status field representing the current state machine position, an estimated fare, an actual fare filled in after completion, a surge multiplier captured at booking time, and an idempotency key to prevent duplicate creation. Trip creation goes to PostgreSQL for the ACID transaction with the payment hold. Trip history queries go to Cassandra for scalable time-series reads. The Location entity represents a single GPS ping. Driver ID, latitude, longitude, heading in degrees, speed, and a timestamp. At five point four terabytes per day, this is by far the largest data volume. It lives in Cassandra, partitioned by driver ID and date, for efficient trip route reconstruction. The Payment entity tracks the saga lifecycle. Trip ID, a Stripe payment intent ID, an amount, a status that progresses through held, captured, tipped, and settled, and an idempotency key. PostgreSQL for ACID. The SurgeZone entity represents a single H3 cell's pricing state. The H3 cell ID at resolution seven, the current multiplier, demand count, supply count, and a computed at timestamp. This lives entirely in Redis as a hash with a sixty-second TTL. Finally, the Rating entity. Trip ID, from user ID, to user ID, a score from one to five, and optional text. Append-only in Cassandra, partitioned by the rated user's ID for efficient average rating queries.",
-
-  api: "The API design for a ride-sharing platform must handle two very different access patterns. The rider-facing APIs are request-heavy with low write volume. The driver-facing APIs are location-update-heavy with extreme write volume. Let us walk through the key endpoints grouped by domain. The Ride API is the core. POST slash rides accepts pickup coordinates, dropoff coordinates, ride type, and a payment method token. It returns a trip ID, estimated fare, surge multiplier, and ETA. This is the most important endpoint in the system because it kicks off the entire matching pipeline. GET slash rides slash trip ID returns the current trip state, driver info if matched, and live ETA. The Trip Lifecycle API handles state transitions. PUT slash trips slash trip ID slash accept is called by the driver to accept a dispatch offer. PUT slash trips slash trip ID slash start marks the trip as in progress when the rider enters the vehicle. PUT slash trips slash trip ID slash complete ends the trip and triggers payment capture. Each of these transitions is protected by the state machine. You cannot call start on a trip that has not been accepted. The Location API has just one endpoint but it handles more traffic than everything else combined. POST slash locations accepts a batch of GPS updates as protobuf binary, each containing driver ID, latitude, longitude, heading, speed, and timestamp. This endpoint processes one point two five million writes per second. The Payment API uses idempotency keys on every mutation. POST slash payments slash trip ID slash capture triggers the fare capture saga. POST slash payments slash trip ID slash tip adds a tip within the seventy-two hour window. Both include an Idempotency-Key header. If the same key is sent twice, the server returns the cached response without re-processing. This is critical because network retries are common on mobile networks. The deep dive decision for this API is idempotent payment processing. Every payment mutation includes an idempotency key derived from the trip ID and operation type. The API Gateway checks Redis for a cached response before forwarding to the Payment Service. If found, it returns the cached result immediately. If not, it processes the request, caches the response with a twenty-four hour TTL, and returns it. This pattern is the standard for financial APIs and is the single most important thing to mention in an interview when discussing payment systems.",
-
-  arch: "Let me walk you through the architecture diagram from top to bottom, layer by layer. At the very top we have the clients. The Rider App on iOS, Android, and web. The Driver App which maintains a persistent WebSocket connection for GPS streaming and dispatch offers. And the Admin Portal for operations, analytics, and configuration. Below the clients sits the Edge layer with three components. The CDN serves static assets and cached map tiles. The API Gateway handles REST requests with JWT authentication, rate limiting, and geo-routing. The geo-routing is key. Based on the request's coordinates, the gateway routes to the nearest regional cluster. A ride request in Manhattan goes to US-East, a request in London goes to EU-West. The WebSocket Gateway handles persistent connections from driver and rider apps for real-time GPS streaming and push notifications. Next comes the Services layer with seven microservices. The Matching Service is the orchestrator. It queries Redis GEO for nearby drivers, the Pricing Service for surge, and the Trip Service to create the trip record. It is stateless and horizontally scaled, one fleet per metro area. The Trip Service owns the trip state machine and is the single source of truth for trip status. The Pricing Service computes surge multipliers and fare estimates from cached H3-cell data. The Location Service ingests GPS updates, writes to Redis GEO, and publishes to Kafka. The Payment Service manages the four-step payment saga with Stripe. The Notification Service pushes real-time updates via WebSocket and APNs or FCM for offline users. The Rating Service handles post-trip dual ratings. Below the services is the Data layer. PostgreSQL stores users, vehicles, and payment records where we need ACID transactions. Redis GEO stores live driver locations sharded by city, plus surge zone data and idempotency caches. Cassandra stores trip history, location history, and ratings where we need high write throughput and time-series access patterns. Elasticsearch powers place search and autocomplete for pickup and dropoff location entry. The Message Bus is Apache Kafka with five topics. Trip events partitioned by city ID, location updates partitioned by driver ID, payment events by trip ID, surge updates by H3 cell, and driver status by driver ID. Kafka decouples every asynchronous handoff between services. At the bottom are the Workers. The Surge Compute Worker recalculates supply-demand ratios every thirty seconds across two hundred thousand active H3 cells. The ETA Prediction pipeline combines road graph routing with real-time traffic data and ML corrections. The Analytics Worker processes trip metrics, revenue calculations, and operational dashboards. All seven services sit behind one API Gateway. There are no separate read and write zones in the topology. The distinction between write-heavy services like Location and read-heavy services like the rider tracking path is behavioral, not architectural.",
-  walkthrough: {
-    intro: "Picture this. It is five forty-seven on a rainy Friday evening in Manhattan. The streets are packed, every cab is taken, and surge pricing has just kicked in at two point one times in the rider's H3 hexagonal cell. She opens the app and taps Request Ride. What happens in the next ten seconds is an extraordinary orchestration of seven services, three databases, and a real-time WebSocket dispatch system. Let us trace every step, from her fingertip to the moment her driver's name appears on screen.",
-    steps: {
-      1: "The rider's app sends a POST request to the API Gateway with her pickup coordinates, dropoff coordinates, ride type which is UberX, and a payment method token. The gateway authenticates her JWT, checks rate limits at one hundred requests per minute per user, and determines her geo-region. Manhattan maps to the US-East data center. This gateway hop adds only about twenty milliseconds, but it is doing critical work. Authentication, rate limiting, and geographic routing all happen here before any business logic fires.",
-      2: "The gateway routes the request to the Matching Service, which is the brain of the entire system. The Matching Service is stateless and horizontally scaled, with one fleet per metro area. It does not hold driver state itself. Instead it uses a scatter-gather pattern, querying Redis GEO for real-time positions and the Pricing Service for the current surge multiplier in parallel. This separation of concerns is key. The Matching Service orchestrates but never owns mutable state directly.",
-      3: "The Matching Service calls GEORADIUS on Redis with the pickup coordinates and a three-kilometer radius. Redis returns eight candidate drivers with their positions. Each driver's location is updated every four seconds via the Location Service's GPS ingest pipeline. GEORADIUS runs in O of N plus log M time, where N is the result count and M is total entries. Even with fifty thousand drivers in the metro area, this takes about five milliseconds. The Matching Service also checks each driver's H3 cell to determine if they are heading toward or away from the pickup.",
-      4: "While the driver search runs, the Matching Service queries the Pricing Service for the current surge multiplier. The Pricing Service maintains a per-H3-cell supply and demand ratio, updated every thirty seconds by the Surge Compute Worker. The rider's cell at resolution nine, roughly one hundred seventy-five meters across, shows forty-seven open requests but only twelve available drivers. That is a demand-to-supply ratio of three point nine. After smoothing across neighboring cells and applying the pricing curve, the multiplier lands at two point one times. The base fare of fourteen dollars becomes twenty-nine eighty-two.",
-      5: "With candidates and pricing ready, the Matching Service calls the Trip Service to create a trip in REQUESTED state. The Trip Service owns the trip state machine. It validates the transition from null to REQUESTED, generates a UUID trip ID, and attaches the fare breakdown including base fare, surge multiplier, estimated total, and ETA. An idempotency key from the client prevents duplicate trip creation if the network hiccups and the request is retried.",
-      6: "The Trip Service persists the trip to PostgreSQL in a transaction that also creates a payment intent row with a Stripe hold for the estimated fare. This is the durability guarantee. Once PostgreSQL commits, the trip exists and the payment is secured. The write goes to the primary with synchronous replication to one standby. We use PostgreSQL here, not Cassandra, because we need the ACID guarantee of creating the trip and payment hold atomically. If the payment hold fails, the entire transaction rolls back and no trip is created.",
-      7: "This is where the fast path ends. The API Gateway returns two hundred OK to the rider with the trip ID, surge multiplier, estimated fare, and ETA of four minutes. Total latency from tap to response is under five hundred milliseconds. The rider sees Finding your driver, but behind the scenes the trip is already persisted, priced, and the payment hold is in place. Her app opens a WebSocket connection to receive real-time updates about the matching process. Everything after this point is asynchronous driver dispatch.",
-      8: "The Matching Service ranks the eight candidates by ETA to pickup, not straight-line distance but actual road-network ETA from the ML prediction model. The top driver gets an offer pushed via WebSocket through the WebSocket Gateway. The offer includes pickup and dropoff addresses, fare, surge multiplier, and a fifteen-second time to live. If this driver does not accept within fifteen seconds, the offer cascades to the next. This is a single-offer model, not a broadcast, to avoid the thundering herd problem where multiple drivers race to accept the same ride.",
-      9: "The driver sees the offer, checks the destination, and taps Accept within six seconds. The Driver App calls the Trip Service to transition from REQUESTED to MATCHED. The Trip Service validates the transition using optimistic concurrency. The UPDATE statement checks that the current state is still REQUESTED, preventing two drivers from accidentally accepting the same trip if the cascade timing overlapped. The trip record is updated with the driver ID and vehicle ID.",
-      10: "The Trip Service publishes a trip-matched event to Kafka, partitioned by city ID. This single event triggers a cascade. The Notification Service pushes Driver John is on the way to the rider via WebSocket. The Location Service starts streaming the driver's GPS coordinates to the rider's map. The Analytics Worker logs the match latency of eight point three seconds. And the Surge Compute Worker decrements available supply in the rider's H3 cell. Total end-to-end time from tap to confirmed driver, about ten seconds."
-    },
-    outro: "And that is the full lifecycle of a ride request in a surge zone. The core pattern is synchronous trip creation with asynchronous driver dispatch. The fast path returns in under half a second. The async dispatch takes about eight to ten seconds. Every failure path is handled. No drivers? Expand the radius. Driver rejects? Cascade to the next. Payment fails? Transaction rolls back before any driver is contacted. This separation of synchronous confirmation from asynchronous fulfillment is the architectural spine of every ride-sharing system."
-  },
-  deepdives: "The deep dives section is where you prove you are not just drawing boxes and arrows. You understand the hard problems underneath. Let me walk through the eight toughest backend challenges. First, H3 hexagonal geo-matching. The naive approach of querying PostGIS with ST_DWithin for every ride request falls apart at one point two five million GPS updates per second. PostGIS R-tree indexes need to rebalance on every write, creating write amplification that kills read throughput. The fix is a two-layer index. Redis GEO with sorted-set geohashes handles the raw proximity search in under five milliseconds. H3 hexagonal cells at resolution nine, about one hundred seventy-five meters each, add heading-aware filtering. Why hexagons? Unlike square grids, every H3 neighbor is equidistant from the center, eliminating corner artifacts. Second, surge pricing. A global multiplier is too coarse. A per-point calculation is too noisy. The solution is per-H3-cell at resolution seven, roughly one point two kilometers, with a sliding five-minute window. The raw supply-demand ratio is smoothed across six neighbors with seventy-thirty weighting to prevent price cliffs at cell boundaries. Third, driver dispatch. The single-offer model sends to one driver at a time with a fifteen-second TTL, ranked by ETA not distance. Broadcast dispatch is five seconds faster but causes the thundering herd problem where multiple drivers race to accept. Average cascade depth is only one point three, meaning most first-choice drivers accept. Fourth, the trip state machine. Eight states with guarded transitions enforced by optimistic locking in PostgreSQL. The UPDATE WHERE status equals current state pattern serializes concurrent transitions. A background watchdog catches trips stuck in intermediate states. Fifth, the payment saga. Four steps: hold at trip creation, capture at completion, tip within seventy-two hours, settle in weekly payouts. Every Stripe call uses an idempotency key derived from the trip ID. Crash recovery is safe because retried calls with the same key are deduplicated. Sixth, location ingestion at scale. Protobuf encoding reduces each GPS update from two hundred bytes of JSON to forty-eight bytes, saving one hundred ninety megabytes per second of bandwidth. WebSocket batching at one hundred updates per flush reduces RPC overhead by a hundred times. Fifty Redis city shards handle twenty-five thousand writes each. Seventh, ETA prediction. A three-layer model combining road graph routing, real-time traffic overlay from driver GPS aggregation, and ML correction. This reduces median absolute error from forty-five seconds to twenty-two seconds. Eighth, why not PostGIS. The answer is write amplification and lock contention. PostGIS is perfect for static geospatial data like geofences and city boundaries, but cannot handle millions of moving points updated every four seconds.",
-
-  caching: "Caching in a ride-sharing system is fundamentally different from caching in a web application. In a typical web app, you cache to reduce database load. In ride-sharing, you cache because the database cannot physically handle the write volume. Driver locations at one point two five million updates per second cannot go to PostgreSQL. The cache is not a performance optimization. It is the primary data store for real-time operations. Let me walk through each cache key. The driver locations cache uses Redis GEO sorted sets, sharded by city. Each entry is about one hundred bytes. Five million drivers times one hundred bytes equals five hundred megabytes total. The TTL is thirty seconds per entry. If a driver stops sending GPS updates, their entry expires and they disappear from GEORADIUS results. This is correct behavior because a silent driver is an unavailable driver. There is no explicit invalidation. The surge cache stores per-H3-cell multipliers as Redis hashes with a sixty-second TTL. The Surge Compute Worker replaces values every thirty seconds. The TTL is a safety net. If the worker crashes, stale prices expire rather than persisting indefinitely. On cache miss, the system returns one point zero times, meaning no surge. We never block a ride request waiting for surge recomputation. The trip cache uses write-through. Every state transition writes to both PostgreSQL and Redis in the same operation. The Trip Service never invalidates and never reads from PostgreSQL unless Redis is down. This eliminates race conditions between invalidation and repopulation. The ETA cache uses cache-aside with a five-minute TTL. During rush hour, traffic shifts fast enough that five-minute-old ETAs may be inaccurate. The short TTL forces recomputation. During off-peak hours, the same entries see high hit rates because traffic is stable. The idempotency cache stores API responses keyed by the client's idempotency key with a twenty-four hour TTL. This prevents duplicate payment processing when mobile clients retry requests on flaky networks.",
-
-  async: "Kafka is the central nervous system of the ride-sharing platform. Every state change that does not need a synchronous response flows through one of five topics. The most important design decision for each topic is the partition key, because it determines ordering guarantees, consumer parallelism, and hot-partition risk. The trip-events topic is partitioned by city ID with sixty-four partitions. Every trip state transition produces an event. Three consumer groups subscribe: notifications for rider and driver updates, analytics for metrics, and the surge consumer for adjusting supply counts. Why city ID and not trip ID? Because the surge consumer needs to aggregate across all trips in a city. Partitioning by trip ID would scatter related events, requiring expensive cross-partition joins. The location-updates topic is the highest volume at one point two five million messages per second. Partitioned by driver ID across two hundred fifty-six partitions. This guarantees all GPS pings from one driver are processed in order, which is critical for the trip tracker drawing the route sequentially and Cassandra writing ordered location history. The payment-events topic is partitioned by trip ID with thirty-two partitions. The hold, capture, tip, and settle sequence for a single trip must be processed in order. A consumer that processes capture before hold would fail. The surge-updates topic carries per-H3-cell multiplier updates every thirty seconds, partitioned by the cell ID across one hundred twenty-eight partitions. The pricing consumer updates the Redis surge cache. The driver-status topic tracks online, offline, and on-trip transitions, partitioned by driver ID. The matching consumer uses this to maintain the available driver set. All consumers use manual offset commit after processing, never auto-commit. Combined with idempotent writes, replay after a crash is safe. Messages that fail after three retries go to a per-topic dead letter queue. Consumer lag above ten thousand messages triggers a warning alert. Above fifty thousand is critical because stale surge prices directly impact rider pricing accuracy.",
-
-  capacity: "Let me walk you through the capacity math that proves our design actually works. We start with the input assumptions. Twenty million trips per day. Five million concurrent drivers. One hundred million registered riders. Average trip duration of fifteen minutes. GPS update interval of four seconds. Average match time of ten seconds. From these we derive everything else. QPS calculations first. Ride requests: twenty million trips divided by eighty-six thousand four hundred seconds gives two hundred thirty-one per second baseline. At peak times with a three-times multiplier, that is roughly seven hundred per second. This is modest and well within what a horizontally scaled service can handle. GPS updates: five million drivers divided by four seconds equals one point two five million writes per second. This is the dominant traffic pattern and drives most of our architectural decisions. Trip state transitions: twenty million trips times six transitions each divided by eighty-six thousand four hundred seconds gives about fourteen hundred per second. Comfortable for PostgreSQL. Surge computations: two hundred thousand active H3 cells divided by the thirty-second computation window gives six thousand seven hundred per second. Eight worker instances handle this. Storage is where it gets interesting. Trip records at twenty million per day times two kilobytes each equals forty gigabytes per day. With three-times replication and one year retention, that is forty-three point eight terabytes. Manageable. Location history is the monster. Five million drivers times twenty-one thousand six hundred pings per day times forty-eight bytes per ping equals five point four terabytes per day. Per year with replication, that is five point nine petabytes. This is why we use Cassandra with tiered storage. Hot data on SSD for seven days, warm on HDD for thirty days, cold in S3 after ninety days with seven point five times downsampling. Cache memory is surprisingly modest. Redis GEO for driver locations needs only five hundred megabytes across fifty shards. Active trip cache is four gigabytes. Surge cache is thirteen megabytes. The total Redis footprint is under ten gigabytes. Bandwidth tells an important story. GPS inbound at one point two five million per second times forty-eight bytes protobuf equals sixty megabytes per second. If we had used JSON at two hundred bytes per update, that would be two hundred fifty megabytes per second. Protobuf saves one hundred ninety megabytes per second, which over a month saves about five hundred terabytes of bandwidth costs.",
-
-  security: "Security in a ride-sharing platform is not just about preventing unauthorized access. It is about protecting the physical safety of riders and drivers and ensuring financial integrity across millions of daily transactions. Let me walk through the four pillars. Authentication first. Riders and drivers authenticate via phone number plus SMS OTP or social login. The auth service issues a JWT with a fifteen-minute access token and a thirty-day refresh token. The JWT contains user ID, role, city ID, and permissions. The API Gateway validates the signature on every request with no database lookup required. Refresh tokens use per-device rotation. When a refresh token is used, it is invalidated and a new pair is issued. This limits the blast radius of a stolen token to a single device. Admin users authenticate via SAML SSO with role-based access control. L1 support can view trips, L2 can issue refunds, L3 can modify surge configuration. All admin actions are audit-logged. Service to service communication uses mutual TLS with short-lived certificates. Rate limiting is per-endpoint with specific limits tuned to each use case. The ride request endpoint allows five requests per minute per user because no one legitimately needs more. GPS location updates allow twenty per minute per driver because the four-second interval produces fifteen per minute. Payment endpoints allow three per minute per trip as a retry budget. A global catch-all of one hundred requests per minute per user handles buggy clients. PCI compliance is non-negotiable for a platform processing millions of payments. We achieve SAQ A compliance by never touching raw card numbers. The client app sends card details directly to Stripe JS. We store only tokenized payment method references. The Payment Service runs in an isolated VPC with encrypted storage and ninety-day key rotation. Location data protection is equally critical. A rider's GPS history reveals where they live, work, and who they visit. Only the rider can see their own trip history. Drivers see only the current trip's pickup and dropoff. Raw GPS data is deleted after ninety days. And geo-fencing prevents drivers from operating outside their registered city without explicit approval.",
-
-  monitoring: "Monitoring a ride-sharing platform is not like monitoring a typical web application. When your system goes down, people are stranded on street corners in the rain. The stakes are physical safety, not just revenue. This demands a monitoring strategy that catches problems before riders feel them. The foundation is Service Level Objectives. Match latency should be under five seconds at the fiftieth percentile, under twelve seconds at the ninety-fifth, and under thirty seconds at the ninety-ninth. The API response latency should be under fifty milliseconds at p50 and under five hundred milliseconds at p99. GPS ingestion lag must stay under two seconds end-to-end. Surge freshness must be under forty-five seconds stale. Payment success rate must exceed ninety-nine point five percent. Platform availability targets ninety-nine point nine nine percent. And zero trips should be stuck in intermediate states for more than one hour. Each service has specific metrics that matter. The Matching Service tracks match success rate, average candidates per request, cascade depth, and dispatch timeout rate. If cascade depth suddenly increases from one point three to three, it means drivers are rejecting offers more frequently. Maybe surge pricing is miscalibrated or there is a UI bug in the driver app. The Location Service tracks GPS ingest rate, Redis GEO write latency, and driver coverage per city. If driver coverage drops in a city, it could mean a client-side GPS bug or a WebSocket gateway outage in that region. Alert thresholds are split into warning and critical. Match latency p99 above twenty seconds for five minutes is a warning. Above forty-five seconds for two minutes is critical. GPS ingest lag above five seconds for three minutes is warning. Above fifteen seconds for one minute is critical because it means the matching service is working with stale driver positions. Kafka consumer lag above ten thousand messages is warning. Above fifty thousand is critical because stale surge data means riders see wrong prices. Distributed tracing ties it all together. Every ride request generates a trace ID at the API Gateway that propagates through all synchronous RPCs and embeds in Kafka headers for async flows. When a rider reports it took forty seconds to find a driver, the trace shows exactly where the time went. Was it Redis GEO being slow? Four cascade rejections? A slow PostgreSQL commit? Without tracing, debugging latency across seven services is pure guesswork. We sample one hundred percent of requests that exceed p95 latency, one hundred percent of failures, and one percent of normal requests.",
-
-  revision: "Let us bring it all together. Uber is a real-time geo-matching platform that connects riders to nearby drivers in under ten seconds, tracks five million concurrent drivers via GPS at one point two five million updates per second, computes per-cell surge pricing every thirty seconds, and processes twenty million payments daily through an idempotent saga pattern. The architecture is built on a clear separation between the synchronous fast path and the asynchronous fulfillment path. The fast path handles trip creation, pricing, and the two hundred OK response to the rider in under five hundred milliseconds. The async path handles driver dispatch, notifications, and analytics via Kafka. Seven services sit behind an API Gateway and WebSocket Gateway. The Matching Service orchestrates but never owns mutable state. The Trip Service owns the state machine. The Location Service handles the highest write volume. The Payment Service runs an idempotent four-step saga. The data layer uses polyglot persistence. PostgreSQL for ACID transactions on users and payments. Redis GEO for sub-five-millisecond proximity searches on fifty city shards. Cassandra for five point four terabytes per day of location history. Elasticsearch for place search. Kafka with five topics decouples every async handoff. The nine flashcards on this page cover the most commonly asked interview questions. The reference grids give you instant lookup for database assignments, cache keys, scale numbers, and Kafka topics. The write path and read path timelines trace the exact flow of data through the system. If you remember nothing else, remember these three things. One, Redis GEO plus H3 hexagons for geo-matching because PostGIS cannot handle one point two five million writes per second. Two, synchronous trip creation with asynchronous driver dispatch. Three, payment saga with idempotency keys because two-phase commit across Stripe is impossible.",
-
-  cheatsheet: "This is your final review before the interview. Let me hit the key points one more time in rapid fire. Functional requirements: seven features. Ride request with surge-aware fare estimates. Driver matching using GEORADIUS with ETA-ranked single-offer dispatch. Live location tracking at one point two five million GPS writes per second. Surge pricing per H3 cell computed every thirty seconds. Trip lifecycle managed by an eight-state machine with optimistic locking. Payment processing via a four-step idempotent saga. And dual ratings after every trip. Non-functional requirements: match latency under five seconds at p50, twenty million trips per day, ninety-nine point nine nine percent availability, zero lost trips or payments, strong consistency for financial data and eventual consistency for locations. The architecture has three layers worth memorizing. The edge layer with CDN, API Gateway, and WebSocket Gateway. The service layer with seven microservices where the Matching Service is the brain and the Trip Service is the state machine owner. And the data layer with four databases, each chosen for a specific access pattern. PostgreSQL for ACID, Redis GEO for proximity, Cassandra for time-series at scale, Elasticsearch for search. Key numbers to have on your fingertips: one point two five million GPS writes per second, five point four terabytes of location data per day, fifty Redis GEO shards, two hundred thousand active H3 surge cells, under five hundred milliseconds for the synchronous API response, about ten seconds for the full end-to-end match. The five Kafka topics and their partition keys: trip events by city ID, location updates by driver ID, payment events by trip ID, surge updates by H3 cell, driver status by driver ID. The three things that will most impress your interviewer: why Redis GEO beats PostGIS at this write volume, the synchronous versus asynchronous boundary at the two hundred OK response, and the payment saga with Stripe idempotency keys. Good luck."
-};
-
-window.SCRIPTS = SCRIPTS;
-window.IDS = IDS;
-AudioPlayer.init(IDS);
 
 // ─── Restore last section ───
 (function() {

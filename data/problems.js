@@ -54,4 +54,16 @@ const PROBLEMS = [
     status: "complete",
     addedDate: "2026-03-30",
   },
+  {
+    id: "hotel-booking",
+    title: "Hotel Booking (Booking.com)",
+    file: "problems/hotel-booking.html",
+    difficulty: "hard",
+    category: "ecommerce",
+    tags: ["Inventory", "Search", "Pricing", "Concurrency", "Payments"],
+    description: "Design Booking.com — search millions of properties, handle inventory concurrency, dynamic pricing, and process bookings with payment guarantees.",
+    chapters: 13,
+    status: "complete",
+    addedDate: "2026-03-31",
+  },
 ];

@@ -13,7 +13,21 @@ system-design/
 │   ├── style.css           # Design system (colors, typography, components)
 │   ├── progress.js         # localStorage progress tracking
 │   ├── player.js           # Web Speech API audio narration engine
-│   └── guide-mobile.js     # Mobile sidebar drawer behavior
+│   ├── guide-mobile.js     # Mobile sidebar drawer behavior
+│   ├── template.html       # Full page scaffold — copy to start a new problem
+│   └── snippets/           # Copy-ready HTML patterns for complex components
+│       ├── req-card.html       # Section 01: requirement cards
+│       ├── stat-card.html      # Section 02: NFR stat cards
+│       ├── schema.html         # Section 03: entity schema blocks
+│       ├── db-card.html        # Section 03: database assignment grid
+│       ├── architecture-svg.html # Section 05: SVG diagram template
+│       ├── walkthrough-step.html # Section 5b: step pills + narration cards
+│       ├── deep-dive.html      # Section 06: standard deep dive accordion
+│       ├── tradeoffs-table.html # Section 06: tradeoffs summary table
+│       ├── advanced-dive.html  # Section 06: 8 advanced deep dives
+│       ├── flashcard.html      # Section 12: 3D flip revision cards
+│       ├── print-qa.html       # Print PDF: page 2 Q&A blocks
+│       └── callout.html        # Any section: colored callout boxes
 └── CLAUDE.md               # This file
 ```
 
@@ -37,7 +51,14 @@ Add an entry to the `PROBLEMS` array:
 ```
 
 ### Step 2: Generate the problem HTML file
-Create `problems/problem-slug.html` following the generation instructions below.
+
+**Start from the template** — do NOT write from scratch:
+
+1. Copy `shared/template.html` to `problems/problem-slug.html`
+2. Search for `{{` to find all placeholders
+3. Replace each `{{PLACEHOLDER}}` with problem-specific content
+4. For complex components (schemas, deep dives, flashcards, walkthrough), copy patterns from `shared/snippets/` — never invent new HTML structures
+5. Follow the generation instructions below for content requirements per section
 
 ---
 
@@ -63,7 +84,7 @@ watch a video — they should be completely unable to. It is a study document, n
 
 ## OUTPUT
 
-A single self-contained `.html` study guide with **13 sections** (the last is **Quick revision / cheat sheet**: on-screen summary **and** a hidden **print-only** PDF region), sticky nav, left sidebar, flip flashcards, accordion deep dives, and a Web Speech API audio player on **every** section including Section 13.
+A single self-contained `.html` study guide with **13 sections** (the last is **Quick revision / cheat sheet**: on-screen summary **and** a hidden **print-only** PDF region), sticky nav, left sidebar, flip flashcards, and accordion deep dives.
 
 **Design tokens:**
 ```css
@@ -156,16 +177,8 @@ step-by-step narration with synced audio.
 Show 3 failure scenarios as a table: Failure | Where | System response.
 Each gets a 2-sentence recovery explanation.
 
-*Audio for this section uses per-step segments (not one monologue):*
-```javascript
-SCRIPTS.walkthrough = {
-  intro: `60-second setup. Opens with a vivid scenario.
-          "Imagine you're trying to book the last seat..."`,
-  steps: { 1: `30–60s narration per step...`, 2: `...` },
-  outro: `30-second wrap-up. Names the core pattern.`
-}
-```
-Playing a step auto-narrates it. Clicking a pill mid-playback jumps to that step's audio.
+*Audio (optional — only if explicitly requested):*
+Section 5b audio uses per-step segments (not one monologue) via `SCRIPTS.walkthrough = { intro, steps: { 1: ..., 2: ... }, outro }`. Playing a step auto-narrates it. Clicking a pill mid-playback jumps to that step's audio.
 
 **6 · Deep Dives**
 Minimum 6 hard backend problems. Each: story of why naive breaks → solution → pseudocode.
@@ -241,20 +254,18 @@ Do NOT put plain text directly in `.flashcard-front` / `.flashcard-back` — the
 (`.fc-q`, `.q`, `.hint`, `.a`) are required for the CSS to render correctly.
 
 **13 · Quick Revision (Cheat Sheet)**
-Dense on-screen summary matching Sections 1–12 visually: audio player, optional PDF button, two-column **functional \| non-functional**, compact **key numbers** box, **`table.tt`** for entity→database (avoid `rev-list` double arrows), Section 5–style architecture SVG with **prefixed marker IDs**, interview Q&A as **`dive`** accordions. Separate **`#print-cheat-sheet`** for browser print/PDF (see full spec below).
+Dense on-screen summary matching Sections 1–12 visually: optional PDF button, two-column **functional \| non-functional**, compact **key numbers** box, **`table.tt`** for entity→database (avoid `rev-list` double arrows), Section 5–style architecture SVG with **prefixed marker IDs**, interview Q&A as **`dive`** accordions. Separate **`#print-cheat-sheet`** for browser print/PDF (see full spec below).
 
 ---
 
 ## SECTION 13 · Quick Revision (on-screen + printable PDF)
 
-Section 13 is a **first-class chapter**: a visible `<div id="sec-cheatsheet" class="sec">` with the same shell as Sections 1–12 (`sec-ey`, `sec-title`, `sec-lead`), plus audio, plus a **separate** hidden `#print-cheat-sheet` used only for print/PDF. Do **not** build Section 13 as a separate “theme” (no bespoke hero bars, no custom card system that drifts from `shared/style.css`). Reuse the same components and rhythm as the rest of the guide.
+Section 13 is a **first-class chapter**: a visible `<div id="sec-cheatsheet" class="sec">` with the same shell as Sections 1–12 (`sec-ey`, `sec-title`, `sec-lead`), plus a **separate** hidden `#print-cheat-sheet` used only for print/PDF. Do **not** build Section 13 as a separate “theme” (no bespoke hero bars, no custom card system that drifts from `shared/style.css`). Reuse the same components and rhythm as the rest of the guide.
 
-### Sidebar, progress, and audio
+### Sidebar and progress
 
 - Add a sidebar button, e.g. `onclick="go('cheatsheet')"` with label **PDF cheat sheet** or **Quick revision**.
 - Extend the section ID list: include `'cheatsheet'` at the end of `IDS` (order matters for progress).
-- Add a full player block: `id="player-cheatsheet"`, `togglePlay('cheatsheet')`, ids `ps-cheatsheet`, `pf-cheatsheet`, `tl-cheatsheet`, `sb-cheatsheet`, `pi-cheatsheet`.
-- Add `SCRIPTS.cheatsheet`: conversational prose, **400–700 words**, same rules as other sections (no bullet lists in the script).
 
 ### On-screen layout (summary block)
 
@@ -319,14 +330,18 @@ You may use `afterprint` to remove the class, set `#cs-print-date` before print,
 
 ---
 
-## AUDIO PLAYER (every section except 5b)
+## AUDIO PLAYER (optional — only when explicitly requested)
 
-Dark player bar: play/pause · speed toggle (0.8× 1× 1.25× 1.5× 2×) · stop · seekable progress.
-Uses Web Speech API — no server needed.
-Script style: conversational spoken prose, 400–700 words (up to 900 for complex sections
-like Deep Dives or Capacity Estimation), opens with an analogy, explains every term on first
-use, explains the WHY behind every decision.
-Never bullet points. Never "as I mentioned." Never reference sections by number.
+By default, do NOT include audio players or `SCRIPTS` in generated problem files.
+
+When the user explicitly requests audio, add:
+- Dark player bar per section: play/pause · speed toggle (0.8× 1× 1.25× 1.5× 2×) · stop · seekable progress.
+- Uses Web Speech API via `shared/player.js` — no server needed.
+- `SCRIPTS` object with entries for each section (400–700 words, up to 900 for complex sections).
+- Script style: conversational spoken prose, opens with an analogy, explains every term on first use, explains the WHY behind every decision.
+- Never bullet points. Never "as I mentioned." Never reference sections by number.
+- Section 5b audio uses per-step segments: `SCRIPTS.walkthrough = { intro, steps: { 1: ..., 2: ... }, outro }`.
+- Include `<script src="../shared/player.js"></script>` and `AudioPlayer.init(IDS)` only when audio is enabled.
 
 ---
 
@@ -353,10 +368,9 @@ All 13 sections (including the on-screen cheat sheet content and the printable r
 - No negative x values in SVG
 - No offset-based pagination
 - No external JS dependencies (Google Fonts OK, jsPDF CDN OK for PDF generation only)
-- No bullet-point audio scripts
+- Audio players and SCRIPTS are optional — only include when explicitly requested. If included, no bullet-point audio scripts; Section 5b audio must use per-step segments (not one monologue)
 - All 13 sections must be present
 - Section 5b steps must be interactive — not static text
-- Section 5b audio uses per-step segments — not one monologue
 - Section 13: visible `sec-cheatsheet` must match other chapters (no orphan “theme”); PDF/print region is separate
 - Section 13 PDF: two-page landscape layout — page 1 has architecture SVG (with `p-ah-*` marker IDs), page 2 has 12 full Q&A pairs (not bullet-point reminders)
 - Deep dives MUST use `.dives` wrapper + `.dive-hl` + `.dive-tag` + `.dive-title` + `.dive-arr` pattern — NOT `<span class=”dive-icon”>`
@@ -487,15 +501,7 @@ main { min-height:100vh; }
     <div class="sec-ey">Section 01</div>
     <div class="sec-title">Functional <em>Requirements</em></div>
     <div class="sec-lead">...</div>
-    <div id="player-functional" class="player">
-      <div class="player-row1">
-        <button class="play-btn" onclick="togglePlay('functional')"><svg id="pi-functional" width="14" height="14" viewBox="0 0 16 16" fill="white"><polygon points="4,2 14,8 4,14"/></svg></button>
-        <div class="player-meta"><div class="player-title">Functional requirements</div><div class="player-status" id="ps-functional">Press play to listen</div></div>
-        <button class="spd-btn" id="sb-functional" onclick="cycleSpeed('functional')">1&times;</button>
-        <button class="stop-btn" onclick="stopAudio('functional')">Stop</button>
-      </div>
-      <div class="player-row2"><div class="prog-wrap" onclick="seek(event,'functional')"><div class="prog-fill" id="pf-functional"></div></div><div class="time-lbl" id="tl-functional">0:00</div></div>
-    </div>
+    <!-- Audio player omitted by default. Add player block here if audio is requested. -->
     <!-- Content here -->
   </div>
 
@@ -506,7 +512,6 @@ main { min-height:100vh; }
     <div class="sec-ey">Section 13</div>
     <div class="sec-title">Quick Revision <em>Cheat Sheet</em></div>
     <div class="sec-lead">…</div>
-    <div id="player-cheatsheet" class="player">…</div>
     <!-- PDF button, functional/NFR grid, key-number box, entities table.tt, arch SVG (prefixed markers), interview dives -->
   </div>
 
@@ -518,7 +523,7 @@ main { min-height:100vh; }
 </div>
 
 <script src="../shared/progress.js"></script>
-<script src="../shared/player.js"></script>
+<!-- <script src="../shared/player.js"></script> — include only if audio is requested -->
 <script src="../shared/guide-mobile.js"></script>
 <script>
 // Section IDs — order matters for progress tracking (include cheatsheet)
@@ -550,30 +555,11 @@ function downloadCheatSheet() {
   document.body.classList.remove('printing-cheatsheet');
 }
 
-// Audio scripts — conversational spoken prose, 400-700 words each (up to 900 for complex sections)
-const SCRIPTS = {
-  functional: "...",
-  nonfunctional: "...",
-  entities: "...",
-  api: "...",
-  arch: "...",
-  walkthrough: "...",
-  deepdives: "...",
-  caching: "...",
-  async: "...",
-  capacity: "...",
-  security: "...",
-  monitoring: "...",
-  revision: "...",
-  cheatsheet: "...",
-};
-
-// Required for shared/player.js: const does not set properties on window
-window.SCRIPTS = SCRIPTS;
-window.IDS = IDS;
-
-// Initialize audio player
-AudioPlayer.init(IDS);
+// Audio is optional — only include SCRIPTS + AudioPlayer.init() if audio is requested:
+// const SCRIPTS = { functional: "...", nonfunctional: "...", ... };
+// window.SCRIPTS = SCRIPTS;
+// window.IDS = IDS;
+// AudioPlayer.init(IDS);
 
 // Restore last section from progress
 (function() {
@@ -621,13 +607,85 @@ AudioPlayer.init(IDS);
 
 ---
 
+## GENERATION WORKFLOW
+
+### Using the Template
+
+Every new problem starts from `shared/template.html`. This file contains:
+- Complete HTML head with Google Fonts and shared CSS link
+- Nav bar with back button and mobile toggle
+- Sidebar with all 13 chapter buttons
+- All 13 section shells
+- Print cheat sheet skeleton with page 1 (3-column) and page 2 (Q&A)
+- Full JS scaffold: `go()`, `accToggle()`, `flipCard()`, `downloadCheatSheet()`, walkthrough navigation, progress restore
+
+**The only work is replacing `{{PLACEHOLDER}}` markers with domain content.**
+
+### Snippet Reference
+
+When filling in section content, always copy the HTML structure from `shared/snippets/`:
+
+| Section | Snippet | What it provides |
+|---------|---------|-----------------|
+| 01 | `req-card.html` | `.req-grid` + `.req-card` + out-of-scope callout |
+| 02 | `stat-card.html` | `.stats` + `.stat` + architectural insight callout |
+| 03 | `schema.html` | Pre-formatted `.schema` block with `span.b` + `span.dim` |
+| 03 | `db-card.html` | `.db-grid` + `.db-card` (2x2 database assignment) |
+| 05 | `architecture-svg.html` | SVG with `<defs>` markers, layer structure, color reference |
+| 5b | `walkthrough-step.html` | Step pills, walk controls, narration cards, failure table |
+| 06 | `deep-dive.html` | `.dives` wrapper + `.dive` with `.dive-hl`/`.dive-tag`/`.dive-arr` |
+| 06 | `tradeoffs-table.html` | `table.tt` for key tradeoffs |
+| 06 | `advanced-dive.html` | 8 advanced dives with intro heading |
+| 12 | `flashcard.html` | `.flashcard-grid` with `.fc-q`/`.q`/`.hint`/`.a` structure |
+| PDF | `print-qa.html` | `.cs-print-qa` blocks with `.cs-print-qq`/`.cs-print-qn`/`.cs-print-qa-a` |
+| Any | `callout.html` | `.callout` with `.cb-blue`/`.cb-red`/`.cb-green`/`.cb-amber` |
+
+### Parallel Generation Strategy
+
+Problem files are ~2500–5000 lines. To avoid context exhaustion and speed up generation, split into **5 parallelizable phases** using subagents in worktrees:
+
+| Phase | Sections | Content | Dependencies |
+|-------|----------|---------|-------------|
+| **Phase A** | 1–4 | Requirements, Entities, API | None — start here |
+| **Phase B** | 5, 5b | Architecture SVG, Sequence walkthrough | None (can parallel with A) |
+| **Phase C** | 6–8 | Deep dives (6+8 advanced), Caching, Async | None (can parallel with A, B) |
+| **Phase D** | 9–11 | Capacity, Security, Monitoring | None (can parallel with A, B, C) |
+| **Phase E** | 12–13 | Revision, Cheat sheet, Print PDF | Needs outputs from A–D for reference numbers |
+
+**Workflow:**
+1. Copy template to `problems/new-problem.html`
+2. Launch Phases A–D as parallel subagents (each fills its sections)
+3. After A–D complete, launch Phase E (needs capacity numbers, entity names, etc.)
+4. Merge all sections into the final file
+5. Run verification checklist
+
+### Marker ID Conventions
+
+Three copies of the architecture SVG may exist in one DOM. Use prefixed marker IDs:
+
+| Location | Marker prefix | Example |
+|----------|--------------|---------|
+| Section 5 (main diagram) | `ah-` | `ah-blue`, `ah-red` |
+| Section 13 (on-screen cheat sheet) | `cs2-ah-` | `cs2-ah-blue` |
+| Print PDF (hidden) | `p-ah-` | `p-ah-blue` |
+
+### Audio Script Conventions (only when audio is requested)
+
+- Each section gets a `SCRIPTS.sectionId` entry (string, 400–900 words)
+- Section 5b uses `SCRIPTS.walkthrough = { intro, steps: { 1: ..., 2: ... }, outro }`
+- Style: conversational spoken prose, opens with an analogy
+- Never bullet points, never "as I mentioned", never reference sections by number
+- Explain every term on first use, explain WHY behind every decision
+
+---
+
 ## QUALITY CHECKLIST FOR NEW PROBLEMS
 
 - [ ] All 13 sections present with correct IDs (`sec-functional` … `sec-revision`, `sec-cheatsheet`)
 - [ ] Sidebar includes Section 13 (`go('cheatsheet')`) and `IDS` includes `'cheatsheet'`
 - [ ] Section 13 on-screen: functional/NFR layout, compact key numbers, `table.tt` for entities (not `rev-list` + arrows), arch SVG with **distinct marker ids** if Section 5 SVG also on page
 - [ ] Printable PDF cheat sheet (`#print-cheat-sheet`) present: page 1 with architecture SVG (`p-ah-*` markers), page 2 with 12 full Q&A
-- [ ] Audio SCRIPTS object has entries for all 13 sections including `cheatsheet` (400-700 words each, up to 900 for complex)
+- [ ] (If audio requested) Audio SCRIPTS object has entries for all 13 sections including `cheatsheet` (400-700 words each, up to 900 for complex)
 - [ ] Architecture SVG is readable and color-coded (860px wide, layered top-to-bottom)
 - [ ] Sequence walkthrough SVG has interactive step pills
 - [ ] Deep dives (min 6) use `.dives` wrapper + `.dive-hl`/`.dive-tag`/`.dive-title`/`.dive-arr` pattern
@@ -641,3 +699,42 @@ AudioPlayer.init(IDS);
 - [ ] Progress tracking works (switching sections saves state)
 - [ ] PDF cheat sheet is two-page landscape, monochrome-safe
 - [ ] No product UI, no booking forms, no user-facing interfaces
+
+<!-- code-review-graph MCP tools -->
+## MCP Tools: code-review-graph
+
+**IMPORTANT: This project has a knowledge graph. ALWAYS use the
+code-review-graph MCP tools BEFORE using Grep/Glob/Read to explore
+the codebase.** The graph is faster, cheaper (fewer tokens), and gives
+you structural context (callers, dependents, test coverage) that file
+scanning cannot.
+
+### When to use graph tools FIRST
+
+- **Exploring code**: `semantic_search_nodes` or `query_graph` instead of Grep
+- **Understanding impact**: `get_impact_radius` instead of manually tracing imports
+- **Code review**: `detect_changes` + `get_review_context` instead of reading entire files
+- **Finding relationships**: `query_graph` with callers_of/callees_of/imports_of/tests_for
+- **Architecture questions**: `get_architecture_overview` + `list_communities`
+
+Fall back to Grep/Glob/Read **only** when the graph doesn't cover what you need.
+
+### Key Tools
+
+| Tool | Use when |
+|------|----------|
+| `detect_changes` | Reviewing code changes — gives risk-scored analysis |
+| `get_review_context` | Need source snippets for review — token-efficient |
+| `get_impact_radius` | Understanding blast radius of a change |
+| `get_affected_flows` | Finding which execution paths are impacted |
+| `query_graph` | Tracing callers, callees, imports, tests, dependencies |
+| `semantic_search_nodes` | Finding functions/classes by name or keyword |
+| `get_architecture_overview` | Understanding high-level codebase structure |
+| `refactor_tool` | Planning renames, finding dead code |
+
+### Workflow
+
+1. The graph auto-updates on file changes (via hooks).
+2. Use `detect_changes` for code review.
+3. Use `get_affected_flows` to understand impact.
+4. Use `query_graph` pattern="tests_for" to check coverage.
